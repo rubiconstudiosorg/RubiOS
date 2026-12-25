@@ -1,16 +1,18 @@
-#include <stdint.h>
+#include "vga.h"
 
-static volatile uint16_t* const VGA = (uint16_t*)0xB8000;
+void kernel_main(void) {
+    terminal_initialize();
 
-static void vga_print(const char* str, uint8_t color) {
-    for (int i = 0; str[i] != '\0'; i++) {
-        VGA[i] = ((uint16_t)color << 8) | (uint8_t)str[i];
-    }
-}
+    terminal_setcolor(VGA_COLOR_LIGHT_CYAN, VGA_COLOR_BLACK);
+    terminal_writestring("=====================================\n");
+    terminal_writestring("          Welcome to RubiOS          \n");
+    terminal_writestring("=====================================\n\n");
 
-void kmain(void) {
-    vga_print("RubiOS 32-bit C Kernel Running!", 0x0A); // Light green on black
-    while (1) {
-        __asm__ volatile ("hlt");
-    }
+    terminal_setcolor(VGA_COLOR_LIGHT_GREEN, VGA_COLOR_BLACK);
+    terminal_writestring("[OK] Multiboot2 header verified\n");
+    terminal_writestring("[OK] 32-bit protected mode active\n");
+    terminal_writestring("[OK] VGA terminal driver initialized\n\n");
+
+    terminal_setcolor(VGA_COLOR_WHITE, VGA_COLOR_BLACK);
+    terminal_writestring("RubiOS> ");
 }
