@@ -16,3 +16,9 @@ run: $(TARGET)
 
 clean:
 	rm -rf build
+boot:
+	@mkdir -p build
+	nasm -f bin src/boot/boot.asm -o build/boot.bin
+
+qemu: boot
+	qemu-system-x86_64 -drive format=raw,file=build/boot.bin
